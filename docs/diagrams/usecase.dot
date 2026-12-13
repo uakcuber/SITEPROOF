@@ -1,0 +1,16 @@
+graph G { rankdir=LR; splines=line; nodesep=0.25; ranksep=2.2; fontname="Helvetica";
+ node[fontname="Helvetica",fontsize=11]; edge[arrowhead=none,color="#555555"];
+ subgraph cluster_a{ label=""; style=invis; rank=same;
+  C[label="Contractor",shape=box,style="filled,rounded",fillcolor="#fff3d6"];
+  K[label="Consultant",shape=box,style="filled,rounded",fillcolor="#fff3d6"];
+  O[label="Owner",shape=box,style="filled,rounded",fillcolor="#fff3d6"]; }
+ subgraph cluster_s{ label="SiteProof (one project)"; style=rounded; color="#888888"; fontsize=12;
+  node[shape=ellipse,style=filled,fillcolor="#eef3ff",color="#6a7fc1"];
+  u1[label="UC1 Log in"]; u2[label="UC2 Create work item"]; u3[label="UC3 Upload photo evidence"];
+  u4[label="UC4 Propose change order"]; u5[label="UC5 Review change (stage 1)"]; u6[label="UC6 Decide change (final)"];
+  u7[label="UC7 Read notifications"]; u8[label="UC8 View history + integrity check"]; u9[label="UC9 Download PDF report"]; }
+ C--u1; C--u2; C--u3; C--u4; C--u7; C--u8; C--u9;
+ K--u1; K--u3; K--u5; K--u7; K--u8; K--u9;
+ O--u1; O--u6; O--u7; O--u8; O--u9;
+ {rank=same; C; K; O}
+}

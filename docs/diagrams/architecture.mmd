@@ -1,0 +1,18 @@
+flowchart LR
+  B[Browser<br/>phone or desktop] -->|HTTP form posts| W
+  subgraph App[Flask application]
+    W[web.py<br/>routes, CSRF check, role gate] --> S[services.py<br/>business rules, unit of work]
+    S --> ST[states.py<br/>change order State]
+    S --> L[ledger.py<br/>hash chain]
+    S -->|publish| EB[events.py<br/>EventBus + observers]
+    S --> R[repositories.py<br/>all SQL]
+    EB --> R
+    L --> R
+    W --> RP[report.py<br/>PDF builder]
+    RP --> R
+    S -.uses.- SEC[security.py<br/>permission table]
+    S -.uses.- PH[photos.py<br/>image decode check]
+  end
+  R --> DB[(SQLite<br/>schema.sql + triggers)]
+  S --> FS[(instance/uploads<br/>random file names)]
+  RP --> FS

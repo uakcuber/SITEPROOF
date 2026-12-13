@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; nodesep=0.5; ranksep=0.9; node[shape=record,fontname="Helvetica",fontsize=10,style=filled,fillcolor="#eef3ff",color="#6a7fc1"]; edge[fontname="Helvetica",fontsize=9,color="#444444"];
+ User[label="{User|id\lname\lemail (unique)\lpassword_hash\lrole: contractor / consultant / owner\l}"];
+ WorkItem[label="{WorkItem|id\lcode (unique)\ltitle\ldescription\l}"];
+ ChangeOrder[label="{ChangeOrder|id\ltitle\ldescription\lcost_impact\lstatus\l}"];
+ Evidence[label="{Evidence|id\lfilename (random)\lsha256\ltaken_at\llatitude, longitude (optional)\lnote\lcreated_at (server time)\l}"];
+ Decision[label="{Decision|id\lrole\ldecision: approved / rejected\lcomment\lcreated_at\l}"];
+ Event[label="{Event|seq\ltype, entity, entity_id\lpayload (JSON)\lcreated_at\lprev_hash, hash\l}"];
+ Notification[label="{Notification|id\lmessage, link\lis_read\l}"];
+ User->WorkItem[label="creates 1..*",arrowhead=open];
+ User->ChangeOrder[label="proposes 1..*",arrowhead=open];
+ User->Evidence[label="submits 1..*",arrowhead=open];
+ User->Decision[label="decides 1..*",arrowhead=open];
+ User->Event[label="actor of 1..*",arrowhead=open];
+ User->Notification[label="receives 1..*",arrowhead=open];
+ WorkItem->Evidence[arrowhead=odiamond,dir=back,label="0..*"];
+ WorkItem->ChangeOrder[arrowhead=odiamond,dir=back,label="0..*  (optional link)"];
+ ChangeOrder->Evidence[arrowhead=odiamond,dir=back,label="0..*"];
+ ChangeOrder->Decision[arrowhead=diamond,dir=back,label="0..*  (max 2 in practice)"];
+}

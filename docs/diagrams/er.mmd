@@ -1,0 +1,63 @@
+erDiagram
+  USERS ||--o{ WORK_ITEMS : creates
+  USERS ||--o{ CHANGE_ORDERS : submits
+  USERS ||--o{ EVIDENCE : submits
+  USERS ||--o{ DECISIONS : makes
+  USERS ||--o{ EVENTS : "is actor of"
+  USERS ||--o{ NOTIFICATIONS : receives
+  WORK_ITEMS |o--o{ CHANGE_ORDERS : "may relate to"
+  WORK_ITEMS |o--o{ EVIDENCE : "documents"
+  CHANGE_ORDERS |o--o{ EVIDENCE : "supports"
+  CHANGE_ORDERS ||--o{ DECISIONS : "gets"
+  USERS { int id PK
+    text name
+    text email UK
+    text password_hash
+    text role "contractor consultant owner" }
+  WORK_ITEMS { int id PK
+    text code UK
+    text title
+    text description
+    int created_by FK
+    text created_at }
+  CHANGE_ORDERS { int id PK
+    int work_item_id FK "nullable"
+    text title
+    text description
+    real cost_impact
+    text status
+    int submitted_by FK
+    text created_at }
+  EVIDENCE { int id PK
+    int work_item_id FK "nullable"
+    int change_id FK "nullable, one of the two required"
+    text filename "random uuid name"
+    text sha256
+    text taken_at
+    real latitude "nullable"
+    real longitude "nullable"
+    text note
+    int submitted_by FK
+    text created_at }
+  DECISIONS { int id PK
+    int change_id FK
+    int decided_by FK
+    text role
+    text decision "approved or rejected"
+    text comment
+    text created_at }
+  EVENTS { int seq PK
+    int actor_id FK
+    text type
+    text entity
+    int entity_id
+    text payload "JSON"
+    text created_at
+    text prev_hash UK
+    text hash UK }
+  NOTIFICATIONS { int id PK
+    int user_id FK
+    text message
+    text link
+    int is_read
+    text created_at }

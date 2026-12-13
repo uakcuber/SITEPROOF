@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor D as Consultant
+  participant W as web.decide
+  participant S as ChangeService
+  participant St as State object
+  participant R as Repositories
+  participant L as Ledger
+  participant B as EventBus
+  D->>W: POST /changes/1/decide (csrf, approve, comment)
+  W->>W: check session, CSRF token, permission "view"
+  W->>S: decide(user, 1, approve=true)
+  S->>R: ChangeRepo.get(1)
+  S->>St: state_for(status)
+  S->>S: require change.review_consultant
+  S->>St: decide("consultant", true)
+  St-->>S: CONSULTANT_APPROVED
+  Note over S,B: unit of work: BEGIN IMMEDIATE ... COMMIT
+  S->>R: set_status + DecisionRepo.add
+  S->>L: append(change.decision)
+  S->>B: publish(change.stage_one)
+  B->>R: notify owner and contractor
+  S-->>W: new status
+  W-->>D: redirect + "Your decision has been recorded"

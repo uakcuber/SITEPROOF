@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor U as Contractor
+  participant W as web.evidence_new
+  participant S as EvidenceService
+  participant P as photos.py
+  participant FS as uploads folder
+  participant R as Repositories
+  participant L as Ledger
+  participant B as EventBus
+  U->>W: POST photo, time, GPS, note, target
+  W->>S: submit(...)
+  S->>S: permission, extension, size, magic bytes
+  S->>P: readable_photo(bytes) decodes the pixels
+  S->>S: note length, time not in future, GPS pair, target given
+  S->>S: sha256(bytes), random file name
+  Note over S,B: unit of work: BEGIN IMMEDIATE ... COMMIT
+  S->>R: target exists? change still open?
+  S->>FS: write file
+  S->>R: EvidenceRepo.create
+  S->>L: append(evidence.submitted, sha256)
+  S->>B: publish(evidence.submitted)
+  B->>R: notify the right people (not the uploader)
+  S-->>W: evidence id
+  W-->>U: redirect to work item or change order
+  alt any validation error
+    S-->>W: ValidationError, nothing saved
+    W-->>U: 400, message shown, form values kept
+  end

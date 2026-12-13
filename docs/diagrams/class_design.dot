@@ -1,0 +1,24 @@
+digraph G { rankdir=LR; nodesep=0.25; ranksep=1.1; node[shape=record,fontname="Helvetica",fontsize=10,style=filled,fillcolor="#eef3ff",color="#6a7fc1"]; edge[fontname="Helvetica",fontsize=9,color="#444444"];
+ subgraph cluster_state{label="State pattern (states.py)";style=dashed;color="#999999";
+  State[label="{«abstract»\nState|name\lreviewer_role\lnext_on_approve\l|decide(role, approve) : str\l}",fillcolor="#fff3d6"];
+  Sub[label="Submitted"]; CA[label="ConsultantApproved"]; Ap[label="Approved"]; Rj[label="Rejected"];
+  Sub->State[arrowhead=empty]; CA->State[arrowhead=empty]; Ap->State[arrowhead=empty]; Rj->State[arrowhead=empty]; }
+ subgraph cluster_obs{label="Observer pattern (events.py)";style=dashed;color="#999999";
+  Bus[label="{EventBus|subscribe(topic, fn)\lpublish(topic, db, **data)\l}",fillcolor="#fff3d6"];
+  Obs[label="{Observers (functions)|on_evidence\lon_submitted\lon_stage_one\lon_final\l}"]; Obs->Bus[label="subscribed to",arrowhead=open,style=dashed]; }
+ subgraph cluster_svc{label="Application services (services.py)";style=dashed;color="#999999";
+  WIS[label="{WorkItemService|create()\l}"]; ES[label="{EvidenceService|submit()\l}"]; CS[label="{ChangeService|submit()\ldecide()\l}"]; UoW[label="_unit(db, fn)\nunit of work",shape=box,style="rounded,filled",fillcolor="#fff3d6"]; }
+ subgraph cluster_repo{label="Repository pattern (repositories.py)";style=dashed;color="#999999";
+  Repo[label="{Repo|one(sql, *args)\lmany(sql, *args)\l}",fillcolor="#fff3d6"];
+  R1[label="UserRepo"];R2[label="WorkItemRepo"];R3[label="EvidenceRepo"];R4[label="ChangeRepo"];R5[label="DecisionRepo"];R6[label="NotificationRepo"];R7[label="EventRepo"];
+  R1->Repo[arrowhead=empty];R2->Repo[arrowhead=empty];R3->Repo[arrowhead=empty];R4->Repo[arrowhead=empty];R5->Repo[arrowhead=empty];R6->Repo[arrowhead=empty];R7->Repo[arrowhead=empty]; }
+ Led[label="{ledger.py|append(db, actor, type, entity, id, payload)\lverify(db) : (ok, first_bad_seq)\l}"];
+ Sec[label="{security.py|PERMISSIONS table\lcan(role, perm)\l}"];
+ CS->State[label="state_for(status)",arrowhead=open,style=dashed]; ES->State[arrowhead=open,style=dashed];
+ CS->Bus[label="publish",arrowhead=open,style=dashed]; ES->Bus[arrowhead=open,style=dashed];
+ WIS->Led[arrowhead=open,style=dashed]; ES->Led[arrowhead=open,style=dashed]; CS->Led[arrowhead=open,style=dashed];
+ WIS->Sec[arrowhead=open,style=dashed]; ES->Sec[arrowhead=open,style=dashed]; CS->Sec[arrowhead=open,style=dashed];
+ CS->R4[arrowhead=open,style=dashed]; CS->R5[arrowhead=open,style=dashed]; ES->R3[arrowhead=open,style=dashed]; WIS->R2[arrowhead=open,style=dashed];
+ Obs->R6[arrowhead=open,style=dashed,label="writes notifications"];
+ CS->UoW[arrowhead=open,style=dashed];
+}

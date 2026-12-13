@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> SUBMITTED : contractor proposes
+  SUBMITTED --> CONSULTANT_APPROVED : consultant approves
+  SUBMITTED --> REJECTED : consultant rejects (reason required)
+  CONSULTANT_APPROVED --> APPROVED : owner approves
+  CONSULTANT_APPROVED --> REJECTED : owner rejects (reason required)
+  APPROVED --> [*]
+  REJECTED --> [*]
+  note right of APPROVED : Final and locked. No new photos, no edits.
