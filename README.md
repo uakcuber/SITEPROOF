@@ -106,3 +106,15 @@ docs/       SRS.md  INDUSTRY_FINDINGS.md  DESIGN.md  TEST_REPORT.md  KNOWN_ISSUE
 | `docs/TEST_REPORT.md` | Test strategy, all 38 test cases, coverage, defects found |
 | `docs/KNOWN_ISSUES.md` | Open issues with reproduction and fixes |
 | `docs/GIT_WORKFLOW.md` | Branching rules, commit record, contribution table |
+## 9. Troubleshooting
+| Problem | Fix |
+|---|---|
+| `Database already exists` on init | Delete the `instance/` folder and run `init` again |
+| "Your form expired" | Reload the page (the session token changed, e.g. after restarting the server) |
+| Upload refused | Only JPG or PNG up to 8 MB that can really be opened as an image |
+| "Use my location" does nothing on a phone | Browsers only share location on `localhost` or HTTPS pages |
+| PowerShell blocks `Activate.ps1` | `Set-ExecutionPolicy -Scope Process RemoteSigned`, or use `cmd` and `.venv\Scripts\activate.bat` |
+| Port 5000 busy | Stop the other program; macOS AirPlay Receiver uses 5000 |
+
+## 10. Known limits (short list)
+Single project; no password reset, login throttling or user admin screen; SQLite and local disk; in-app notifications only; photo time and GPS are typed or taken from the browser, not read from EXIF (the server's upload time is stored beside them). Integrity caveats (some fields outside the hash, newest entries can be removed unnoticed, a stale approval can be accepted) are in `docs/KNOWN_ISSUES.md`.
