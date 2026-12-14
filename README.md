@@ -49,3 +49,60 @@ Back up `instance/` as a whole (database and photos belong together). The built-
 **Owner:** after the consultant approves, the change is waiting for you. Approve or reject (reason required for rejection). Your decision locks the change.
 
 **Rules to know:** nothing can be edited or deleted after saving. A wrong photo or note is corrected by adding a new photo with a note that refers to it. A decided change takes no more photos.
+
+## 4. Who can do what
+| | Contractor | Consultant | Owner |
+|---|---|---|---|
+| View everything, download PDF | yes | yes | yes |
+| Create work items, propose changes | yes | no | no |
+| Upload photo evidence | yes | yes (inspections) | no |
+| First review of a change | no | yes | no |
+| Final decision | no | no | yes |
+
+Notifications: a work item photo notifies the consultants; a consultant's inspection photo notifies the work item's creator; a photo on a change notifies the current reviewer and the proposer. The uploader never gets their own notification.
+
+## 5. Demo script for the presentation
+1. **Contractor:** create work item, then *Propose a change* ("Reroute riser", cost 800); add a photo to it.
+2. **Consultant:** check notification, approve with a comment.
+3. **Owner:** approve; try rejecting with an empty comment first to show validation.
+4. **Anyone:** *History* shows the sealed chronology and "passed"; open the *PDF report*.
+5. **Tamper demo:** `sqlite3 instance/siteproof.db "DELETE FROM events"` is refused by the database. Drop the trigger (`DROP TRIGGER events_no_update`), edit an event's payload, reload *History*: the check fails at that entry. (Note the limits in `docs/KNOWN_ISSUES.md` KI-1 and KI-2.)
+
+## 6a. Screenshots
+Taken from a clean run with the demo data (demo story from section 5; the site photo is a generated sample image).
+
+| | |
+|---|---|
+| ![Login](docs/screenshots/01-login.png) Login | ![Dashboard](docs/screenshots/02-dashboard.png) Contractor dashboard |
+| ![Work items](docs/screenshots/03-work-items.png) Work items | ![Evidence form](docs/screenshots/04-evidence-form.png) Add evidence |
+| ![Change, contractor](docs/screenshots/05-change-contractor.png) Change waiting for consultant | ![Mobile form](docs/screenshots/06-evidence-form-mobile.png) Phone-width evidence form |
+| ![Notifications](docs/screenshots/07-notifications.png) Consultant notifications | ![Consultant view](docs/screenshots/08-change-consultant.png) Consultant decision box |
+| ![Validation](docs/screenshots/09-validation-error.png) Rejection needs a reason | ![Owner view](docs/screenshots/10-change-owner.png) Owner's turn, after consultant approval |
+| ![Approved](docs/screenshots/11-change-approved.png) Approved and locked | ![History](docs/screenshots/12-history.png) History with integrity check |
+
+PDF report: `docs/screenshots/13-pdf-report.png`.
+
+## 6. Tests
+```bash
+python -B -m pytest -v
+```
+38 tests (unit and integration), all passing, 96% line coverage. Details and the list of what is **not** tested: `docs/TEST_REPORT.md`.
+
+## 7. Project layout
+```
+siteproof/  web.py (routes) -> services.py (rules) -> repositories.py (SQL) -> schema.sql
+            states.py (State)  events.py (Observer)  ledger.py (hash chain)  report.py (PDF)
+            security.py (role table)  photos.py (image check)  describe.py  seed.py
+tests/      test_unit.py  test_integration.py  conftest.py
+docs/       SRS.md  INDUSTRY_FINDINGS.md  DESIGN.md  TEST_REPORT.md  KNOWN_ISSUES.md  GIT_WORKFLOW.md  diagrams/
+```
+
+## 8. Documentation
+| Document | Content |
+|---|---|
+| `docs/SRS.md` | Requirements, use cases, rules, NFRs, traceability |
+| `docs/INDUSTRY_FINDINGS.md` | Desk research, stakeholder needs, interview plan (field notes still to collect) |
+| `docs/DESIGN.md` | Architecture, UML (use-case, class, sequence, state, ER), design patterns, SOLID, integrity and security design |
+| `docs/TEST_REPORT.md` | Test strategy, all 38 test cases, coverage, defects found |
+| `docs/KNOWN_ISSUES.md` | Open issues with reproduction and fixes |
+| `docs/GIT_WORKFLOW.md` | Branching rules, commit record, contribution table |
