@@ -1,0 +1,20 @@
+:root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#6b6b6b;--accent:#d9730d;--ok:#2e7d32;--bad:#c62828;--line:#e2ded4}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1c1a;--card:#2a2926;--ink:#eee;--mute:#aaa;--line:#3d3b37}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1f2933;color:#fff;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center}
+header a{color:#fff;text-decoration:none}.brand{font-weight:700;font-size:1.2rem;color:var(--accent)}header small{opacity:.7}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-left:auto;align-items:center}nav form{display:inline}
+nav button{background:none;border:0;color:#fff;cursor:pointer;font:inherit;text-decoration:underline}
+.badge{background:var(--accent);border-radius:99px;padding:0 .5rem;font-size:.8rem}
+main{max-width:860px;margin:1rem auto;padding:0 1rem}h1{font-size:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0}
+label{display:block;margin:.7rem 0 .2rem;font-weight:600}input,select,textarea{width:100%;padding:.6rem;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button,.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:.6rem 1rem;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}
+.flash{padding:.7rem 1rem;border-radius:8px;margin:.8rem 0}.flash.ok{background:#e3f4e4;color:#1b5e20}.flash.error{background:#fde7e7;color:#8e1b1b}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.mute{color:var(--mute);font-size:.9rem}.pill{border-radius:99px;padding:.1rem .6rem;font-size:.8rem;background:var(--line)}
+.pill.APPROVED{background:#c8e6c9;color:#1b5e20}.pill.REJECTED{background:#ffcdd2;color:#8e1b1b}
+.ev{display:flex;gap:1rem;flex-wrap:wrap}.ev img{width:200px;max-width:100%;border-radius:6px}.ev div{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+.seal{font-family:monospace;color:var(--mute)}
