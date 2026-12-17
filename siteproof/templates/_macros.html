@@ -1,0 +1,5 @@
+{% macro evidence_list(rows) %}{% for e in rows %}<div class="card ev"><a href="/photos/{{ e.id }}" target="_blank"><img loading="lazy" src="/photos/{{ e.id }}" alt="Site photo {{ e.id }}"></a>
+<div><b>Evidence #{{ e.id }}</b> · {{ e.who }}<br><span class="mute">Taken {{ e.taken_at.replace('T',' ') }}{% if e.latitude is not none %} · at {{ '%.5f'|format(e.latitude) }}, {{ '%.5f'|format(e.longitude) }}{% endif %}<br>Uploaded {{ e.created_at }}</span>
+<p>{{ e.note }}</p><span class="mute seal">fingerprint {{ e.sha256[:16] }}…</span></div></div>
+{% else %}<p class="mute">No photos yet.</p>{% endfor %}{% endmacro %}
+{% macro status(s) %}<span class="pill {{ s }}">{{ LABELS[s] }}</span>{% endmacro %}
