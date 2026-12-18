@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>Add site evidence</h1>
+<p class="mute">A photo is much more useful when it says what it shows, when, and where. Take a minute to fill this in.</p>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Photo (JPG or PNG, up to 8 MB)</label><input type="file" name="photo" accept="image/jpeg,image/png" capture="environment" required>
+<div class="row"><div><label>Work item</label><select name="work_item_id"><option value="">None</option>{% for w in items %}<option value="{{ w.id }}" {{ 'selected' if form.get('work_item_id')==w.id|string }}>{{ w.code }} · {{ w.title }}</option>{% endfor %}</select></div>
+<div><label>…or change order</label><select name="change_id"><option value="">None</option>{% for c in changes %}<option value="{{ c.id }}" {{ 'selected' if form.get('change_id')==c.id|string }}>#{{ c.id }} {{ c.title }}</option>{% endfor %}</select></div></div>
+<label>When was it taken?</label><input type="datetime-local" id="taken_at" name="taken_at" value="{{ form.get('taken_at','') }}" required>
+<div class="row"><div><label>Latitude</label><input name="latitude" id="lat" value="{{ form.get('latitude','') }}"></div><div><label>Longitude</label><input name="longitude" id="lng" value="{{ form.get('longitude','') }}"></div></div>
+<p><button type="button" class="btn ghost" id="geo">Use my current location</button></p>
+<label>What does it show?</label><textarea name="note" required minlength="5" placeholder="e.g. Rebar spacing at grid B3 before the pour">{{ form.get('note','') }}</textarea>
+<p><button>Save evidence</button></p></form>
+<script>const t=document.getElementById('taken_at');if(!t.value){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());t.value=d.toISOString().slice(0,16)}
+document.getElementById('geo').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{lat.value=p.coords.latitude.toFixed(6);lng.value=p.coords.longitude.toFixed(6)},()=>alert('Could not get your location. You can type it in instead.')):0</script>{% endblock %}
