@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Propose a change</h1>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Title</label><input name="title" value="{{ form.get('title','') }}" required>
+<label>What is changing, and why?</label><textarea name="description" required>{{ form.get('description','') }}</textarea>
+<div class="row"><div><label>Related work item</label><select name="work_item_id"><option value="">None</option>{% for w in items %}<option value="{{ w.id }}" {{ 'selected' if form.get('work_item_id')==w.id|string }}>{{ w.code }} · {{ w.title }}</option>{% endfor %}</select></div>
+<div><label>Cost impact</label><input name="cost_impact" inputmode="decimal" value="{{ form.get('cost_impact','0') }}"></div></div>
+<p class="mute">After you submit, you can attach photos to it. Once the consultant and owner have decided, it is locked.</p><p><button>Submit for review</button></p></form>{% endblock %}

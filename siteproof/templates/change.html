@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import evidence_list, status with context %}{% block body %}
+<h1>#{{ c.id }} {{ c.title }}</h1><p>{{ status(c.status) }} <span class="mute">Proposed by {{ c.who }} on {{ c.created_at[:10] }} · cost impact {{ '{:,.2f}'.format(c.cost_impact) }}{% if c.item_code %} · {{ c.item_code }}{% endif %}</span></p>
+<div class="card">{{ c.description }}</div>
+{% if waiting_on %}<p class="mute">Next step: the {{ waiting_on }} decides.</p>{% endif %}
+{% if can_decide %}<form method="post" action="/changes/{{ c.id }}/decide" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><b>Your decision</b>
+<label>Comment (required if you reject)</label><textarea name="comment"></textarea><p><button class="ok" name="decision" value="approve">Approve</button> <button class="bad" name="decision" value="reject">Reject</button></p></form>{% endif %}
+<h2>Decisions</h2>{% for d in decisions %}<div class="card"><b>{{ d.decision|capitalize }}</b> by {{ d.who }} ({{ d.role }}) <span class="mute">{{ d.created_at }}</span><br>{{ d.comment }}</div>{% else %}<p class="mute">No decisions yet.</p>{% endfor %}
+<h2>Evidence</h2>{% if c.status in ('SUBMITTED','CONSULTANT_APPROVED') and can(g.user.role,'evidence.submit') %}<a class="btn" href="/evidence/new?change_id={{ c.id }}">Add photo</a>{% endif %}{{ evidence_list(evidence) }}{% endblock %}
