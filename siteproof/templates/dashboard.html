@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import status with context %}{% block body %}
+<h1>Hi {{ g.user.name.split()[0] }} 👋</h1>
+<div class="card"><b>{% if g.user.role=='contractor' %}Your changes still in review{% else %}Waiting for you{% endif %}</b>
+{% for c in todo %}<p><a href="/changes/{{ c.id }}">#{{ c.id }} {{ c.title }}</a> {{ status(c.status) }}</p>{% else %}<p class="mute">Nothing waiting right now. Nice.</p>{% endfor %}</div>
+<div class="card">{% if intact %}✅ The history checks out: nothing has been altered or removed.{% else %}⚠️ The history failed its integrity check at entry #{{ bad }}. Please tell the project administrator.{% endif %}</div>
+<div class="card"><b>Latest activity</b><table>{% for e in events %}<tr><td class="mute">{{ e.created_at[:16].replace('T',' ') }}</td><td><b>{{ e.who }}</b> {{ describe(e) }}</td></tr>{% endfor %}</table></div>
+<p>{% if can(g.user.role,'evidence.submit') %}<a class="btn" href="/evidence/new">Add a site photo</a> {% endif %}{% if can(g.user.role,'change.submit') %}<a class="btn ghost" href="/changes/new">Propose a change</a>{% endif %}</p>{% endblock %}

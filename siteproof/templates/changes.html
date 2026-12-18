@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_macros.html" import status with context %}{% block body %}<h1>Change orders</h1>
+{% if can(g.user.role,'change.submit') %}<a class="btn" href="/changes/new">Propose a change</a>{% endif %}
+{% for c in changes %}<div class="card"><a href="/changes/{{ c.id }}"><b>#{{ c.id }}</b> {{ c.title }}</a> {{ status(c.status) }}<br><span class="mute">{{ c.who }} · {{ c.created_at[:10] }}{% if c.item_code %} · {{ c.item_code }}{% endif %} · cost impact {{ '{:,.2f}'.format(c.cost_impact) }}</span></div>
+{% else %}<p class="mute">No change orders yet.</p>{% endfor %}{% endblock %}
