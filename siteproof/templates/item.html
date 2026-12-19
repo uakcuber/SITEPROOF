@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_macros.html" import evidence_list, status with context %}{% block body %}
+<h1>{{ w.code }} · {{ w.title }}</h1><p>{{ w.description }}</p>
+{% if can(g.user.role,'evidence.submit') %}<a class="btn" href="/evidence/new?work_item_id={{ w.id }}">Add photo</a>{% endif %}
+{% if can(g.user.role,'change.submit') %}<a class="btn ghost" href="/changes/new?work_item_id={{ w.id }}">Propose a change</a>{% endif %}
+<h2>Evidence</h2>{{ evidence_list(evidence) }}<h2>Changes linked to this item</h2>
+{% for c in changes %}<div class="card"><a href="/changes/{{ c.id }}">#{{ c.id }} {{ c.title }}</a> {{ status(c.status) }}</div>{% else %}<p class="mute">None.</p>{% endfor %}{% endblock %}
