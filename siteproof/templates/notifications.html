@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Notifications</h1>
+{% for n in rows %}<div class="card"><a href="{{ n.link }}">{{ n.message }}</a><br><span class="mute">{{ n.created_at[:16].replace('T',' ') }}</span></div>{% else %}<p class="mute">All quiet. You'll see a note here when something needs you.</p>{% endfor %}{% endblock %}
