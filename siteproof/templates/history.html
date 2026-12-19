@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Project history</h1>
+<div class="card">{% if intact %}✅ Integrity check passed. Every entry is sealed to the one before it, so edits or deletions would show up here.{% else %}⚠️ Integrity check failed at entry #{{ bad }}.{% endif %}</div>
+<div class="card"><table><tr><th>#</th><th>When (UTC)</th><th>What happened</th><th>Seal</th></tr>
+{% for e in events %}<tr><td>{{ e.seq }}</td><td>{{ e.created_at.replace('T',' ')[:19] }}</td><td><b>{{ e.who }}</b> ({{ e.role }}) {{ describe(e) }}</td><td class="seal">{{ e.hash[:8] }}</td></tr>{% endfor %}</table></div>{% endblock %}
