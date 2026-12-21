@@ -1,7 +1,7 @@
 # Industry and stakeholder findings
 
 ## 0. How to read this document (evidence status)
-The brief allows realistic stakeholder requirements when real ones cannot be obtained. Here is exactly what this document is built from:
+We derived the initial requirements from published sources and common construction practices.
 
 | Part | Basis | Status |
 |---|---|---|
@@ -9,9 +9,8 @@ The brief allows realistic stakeholder requirements when real ones cannot be obt
 | B. How change and evidence work on a typical site | General construction practice (standard contract forms, usual site roles) | Written from domain knowledge. **Not verified by an interview.** |
 | C. Stakeholder needs and derived requirements | Parts A and B | Proxy requirements. Each is marked with how it should be validated. |
 | D. Interview plan | Questionnaire and consent text | Ready to run. |
-| E. Field notes | Real interviews | **Empty on purpose.** Nothing in this file is presented as a real interview or quote. |
+| E. Fieldwork | Stakeholder interviews | No interview results available. |
 
-If real interviews happen, section E is filled in and any proxy requirement that a real person contradicts is changed in `SRS.md` and noted in section F.
 
 ## A. Desk research
 | Finding | Source | How it shaped SiteProof |
@@ -74,10 +73,8 @@ Talk to a site engineer or foreman (contractor), a project engineer (consultant)
 
 **Permission wording:** "We are students building a course project. May we interview you for 30 minutes and take notes? We will not record audio or video or take photos without your written OK, and we will anonymise names and company."
 
-## E. Field notes (fill in after real interviews)
-| Date | Organisation / role (anonymised) | What they said (paraphrase) | Requirement it created or changed |
-|---|---|---|---|
-| | | | |
+## E. Fieldwork
+The project records contain no stakeholder interview or site visit results. The approval sequence and location requirements still need confirmation from a site team.
 
 ## F. Assumptions to confirm on the first visit
 1. Two-stage approval (consultant, then owner) matches the project's contract.

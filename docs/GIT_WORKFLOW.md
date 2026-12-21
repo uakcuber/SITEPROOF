@@ -9,26 +9,18 @@ Remote: `https://github.com/uakcuber/SITEPROOF.git`, branch `main`.
 - Commit messages: imperative and specific ("Add magic-byte check for uploads"), one purpose per commit.
 - Before a commit: `python -B -m pytest -q`.
 
-## Commit history at the time of writing
-| Commit | Author | Message |
-|---|---|---|
-| `bdd865b` | SiteProof Team (team@example.com) | Initial SiteProof system: services, ledger, UI, tests and docs |
-| `d14a13f` | uakcuber | Keep damaged photos from breaking PDF reports |
-| `8b268ad` | uakcuber | Notify reviewers about new photos |
-
-The first commit was made under a shared placeholder identity, so it cannot be attributed to a person. Later commits are individual. Documentation added after these commits (this folder's SRS, design, test report, findings, known issues) is not yet committed.
-
 ## Contribution record
-The entries below are examples from the main-branch commit history through 20 December 2026; areas are not exclusive.
 
-| Member | Contributions (examples) | Example commits | Evidence (files) |
+The table lists examples from the main branch. Each commit identifies the contributor and the files they changed.
+
+| Member | GitHub | Contributions | Example commits |
 |---|---|---|---|
-| Ulvi Acar Kalyoncu (`uakcuber`) | Package organization and README | `a3efef0`, `b34a4a8` | `siteproof/`, `README.md` |
-| Samet Abdussamed İbiş (`sametibis2003`) | README, dependencies and change templates | `0447188`, `fc0f1a2`, `c191f3d`, `77ad6f5` | `README.md`, `requirements.txt`, `siteproof/templates/change.html`, `change_new.html` |
-| Yahya Tekgül (`Yahya-th`) | README, ignore rules and templates | `29ec6fc`, `3e646b5`, `7b4fcf3`, `3fec8bf` | `README.md`, `.gitignore`, `siteproof/templates/changes.html`, `dashboard.html`, `evidence_new.html` |
-| Ömer Can Ulus (`omercanulus`) | Unit and integration tests | `a7296d1`, `fe1ad49` | `tests/test_unit.py`, `tests/test_integration.py` |
+| Ulvi Acar Kalyoncu | [uakcuber](https://github.com/uakcuber) | Organized the Python package and added repositories and access checks. | [a3efef0](https://github.com/uakcuber/SITEPROOF/commit/a3efef0), [6c013c6](https://github.com/uakcuber/SITEPROOF/commit/6c013c6), [10b9dcd](https://github.com/uakcuber/SITEPROOF/commit/10b9dcd) |
+| Abdüssamed İbiş | [sametibis2003](https://github.com/sametibis2003) | Added workflow states, dependency declarations and change order forms. | [4b9f6c3](https://github.com/uakcuber/SITEPROOF/commit/4b9f6c3), [c191f3d](https://github.com/uakcuber/SITEPROOF/commit/c191f3d), [77ad6f5](https://github.com/uakcuber/SITEPROOF/commit/77ad6f5) |
+| Yahya Tekgül | [Yahya-th](https://github.com/Yahya-th) | Added the event history, notifications and dashboard templates. | [ed9252c](https://github.com/uakcuber/SITEPROOF/commit/ed9252c), [8410356](https://github.com/uakcuber/SITEPROOF/commit/8410356), [7b4fcf3](https://github.com/uakcuber/SITEPROOF/commit/7b4fcf3) |
+| Ömer Can Ulus | [omercanulus](https://github.com/omercanulus) | Added the history and login pages and the unit and integration tests. | [ef7a1a2](https://github.com/uakcuber/SITEPROOF/commit/ef7a1a2), [6fc0de7](https://github.com/uakcuber/SITEPROOF/commit/6fc0de7), [a7296d1](https://github.com/uakcuber/SITEPROOF/commit/a7296d1), [fe1ad49](https://github.com/uakcuber/SITEPROOF/commit/fe1ad49) |
 
-## Suggested split of the remaining work (not yet done)
+## Follow-up work
 | Area | Files |
 |---|---|
 | Fix KI-1/KI-2 (full-row hashing, anchored head) | `ledger.py`, `services.py`, `tests/` |

@@ -1,7 +1,7 @@
 | Student ID | Full name |
 | --- | --- |
 | 240229044 | ULVİ ACAR KALYONCU |
-| 240229095 | ABDUSSAMED İBİŞ |
+| 240229095 | ABDÜSSAMED İBİŞ |
 | 230229065 | YAHYA TEKGÜL |
 | 250229106 | ÖMER CAN ULUS |
 
@@ -108,11 +108,12 @@ docs/       SRS.md  INDUSTRY_FINDINGS.md  DESIGN.md  TEST_REPORT.md  KNOWN_ISSUE
 | Document | Content |
 |---|---|
 | `docs/SRS.md` | Requirements, use cases, rules, NFRs, traceability |
-| `docs/INDUSTRY_FINDINGS.md` | Desk research, stakeholder needs, interview plan (field notes still to collect) |
+| `docs/INDUSTRY_FINDINGS.md` | Desk research, stakeholder needs, interview plan |
 | `docs/DESIGN.md` | Architecture, UML (use-case, class, sequence, state, ER), design patterns, SOLID, integrity and security design |
 | `docs/TEST_REPORT.md` | Test strategy, all 38 test cases, coverage, defects found |
 | `docs/KNOWN_ISSUES.md` | Open issues with reproduction and fixes |
-| `docs/GIT_WORKFLOW.md` | Branching rules, commit record, contribution table |
+| [Team contributions](docs/GIT_WORKFLOW.md) | Git workflow and example commits |
+| [AI use](docs/AI_USE.md) | Five coding questions, screenshots and verification notes |
 ## 9. Troubleshooting
 | Problem | Fix |
 |---|---|
@@ -129,11 +130,11 @@ Single project; no password reset, login throttling or user admin screen; SQLite
 
 ## 11. Team contributions
 
-The examples below are based on the main-branch commit history through 20 December 2026. Areas are not exclusive; see [Git and team contributions](docs/GIT_WORKFLOW.md) for the contribution record.
+The table lists examples from the main branch. Each commit identifies the contributor and the files they changed.
 
-| Member | GitHub | Contributions (examples) | Example commits |
+| Member | GitHub | Contributions | Example commits |
 |---|---|---|---|
-| Ulvi Acar Kalyoncu | [uakcuber](https://github.com/uakcuber) | Package organization and README | `a3efef0`, `b34a4a8` |
-| Samet Abdussamed İbiş | [sametibis2003](https://github.com/sametibis2003) | README, dependencies and change templates | `0447188`, `fc0f1a2`, `c191f3d`, `77ad6f5` |
-| Yahya Tekgül | [Yahya-th](https://github.com/Yahya-th) | README, ignore rules and templates | `29ec6fc`, `3e646b5`, `7b4fcf3`, `3fec8bf` |
-| Ömer Can Ulus | [omercanulus](https://github.com/omercanulus) | Unit and integration tests | `a7296d1`, `fe1ad49` |
+| Ulvi Acar Kalyoncu | [uakcuber](https://github.com/uakcuber) | Organized the Python package and added repositories and access checks. | [a3efef0](https://github.com/uakcuber/SITEPROOF/commit/a3efef0), [6c013c6](https://github.com/uakcuber/SITEPROOF/commit/6c013c6), [10b9dcd](https://github.com/uakcuber/SITEPROOF/commit/10b9dcd) |
+| Abdüssamed İbiş | [sametibis2003](https://github.com/sametibis2003) | Added workflow states, dependency declarations and change order forms. | [4b9f6c3](https://github.com/uakcuber/SITEPROOF/commit/4b9f6c3), [c191f3d](https://github.com/uakcuber/SITEPROOF/commit/c191f3d), [77ad6f5](https://github.com/uakcuber/SITEPROOF/commit/77ad6f5) |
+| Yahya Tekgül | [Yahya-th](https://github.com/Yahya-th) | Added the event history, notifications and dashboard templates. | [ed9252c](https://github.com/uakcuber/SITEPROOF/commit/ed9252c), [8410356](https://github.com/uakcuber/SITEPROOF/commit/8410356), [7b4fcf3](https://github.com/uakcuber/SITEPROOF/commit/7b4fcf3) |
+| Ömer Can Ulus | [omercanulus](https://github.com/omercanulus) | Added the history and login pages and the unit and integration tests. | [ef7a1a2](https://github.com/uakcuber/SITEPROOF/commit/ef7a1a2), [6fc0de7](https://github.com/uakcuber/SITEPROOF/commit/6fc0de7), [a7296d1](https://github.com/uakcuber/SITEPROOF/commit/a7296d1), [fe1ad49](https://github.com/uakcuber/SITEPROOF/commit/fe1ad49) |
