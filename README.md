@@ -1,3 +1,10 @@
+| Student ID | Full name |
+| --- | --- |
+| 240229044 | ULVİ ACAR KALYONCU |
+| 240229095 | ABDUSSAMED İBİŞ |
+| 230229065 | YAHYA TEKGÜL |
+| 250229106 | ÖMER CAN ULUS |
+
 # SiteProof: construction evidence and change records
 
 SiteProof keeps site photos, change orders and approval decisions in one shared record, so nobody has to dig through chat threads to work out *what was documented, who agreed, and when*. One project, three roles (contractor, consultant, owner). Photos are linked to work items or change orders; changes go through a two-step approval; every action is stored under a named user in a tamper-evident history; a PDF report collects it for review.
