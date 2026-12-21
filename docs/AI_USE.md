@@ -11,4 +11,3 @@ AI versions reported as used in SITEPROOF: Sonnet 3.5 and Astra 6.3.
 | 2026-12-20 | Astra 6.3 | Explain an integrity check in ledger.py. |
 | 2026-12-21 | Sonnet 3.5 | Discuss an assertion in a workflow test. |
 
-Actual prompts, responses, screenshots, limitations, and verification details remain to be recorded.
