@@ -47,7 +47,7 @@ Back up `instance/` as a whole (database and photos belong together). The built-
 
 **Contractor**
 1. *Work items* > fill code (e.g. `PLB-02`), title, optional description > Create.
-2. *Add a site photo*: choose the photo (on a phone the camera opens), check the time (prefilled), press *Use my current location* if you have signal, write what the photo shows, pick the work item **or** change order, Save.
+2. *Add a site photo*: choose the photo (some mobile browsers offer the camera), check the time (prefilled), press *Use my current location* if you have signal, write what the photo shows, pick the work item **or** change order, Save.
 3. *Propose a change*: title, reason, cost impact, optional work item. The consultant is notified. Add photos to it from its page.
 4. Watch the status on the change page: *Waiting for consultant* > *Waiting for owner* > *Approved* or *Rejected*.
 

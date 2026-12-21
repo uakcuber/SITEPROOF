@@ -74,7 +74,7 @@ Priority uses MoSCoW. Status: **Done** = implemented and tested; **Partial** = i
 | FR8 | Evidence, decisions and history entries cannot be edited or deleted through the application or by plain SQL (database triggers). Decided change orders are locked. Change orders cannot be deleted. | Must | Done | Direct `UPDATE`/`DELETE` raise `IntegrityError`. |
 | FR9 | The system can verify that the history has not been altered and shows the first entry that does not match. | Must | Partial | Detects edits and removal of any entry that has a successor, for the fields covered by the hash. Does not detect removal of the newest entries or changes to fields outside the hash. See KNOWN_ISSUES KI-1, KI-2. |
 | FR10 | A PDF report with: integrity result, work items with their photos and fingerprint check, change orders with decisions, and the full chronology with seals. | Must | Done | Response starts with `%PDF`; damaged stored photo does not break the report. |
-| FR11 | Pages work on a phone screen; on a phone the upload field opens the camera. | Should | Done (not device-tested) | Layout is a single responsive stylesheet; `capture="environment"` on the file field. Real-device test is listed as not done. |
+| FR11 | Pages work on a phone screen; the upload field requests the rear camera where supported. | Should | Partial | Layout is a single responsive stylesheet; `capture="environment"` on the file field. Real-device test is listed as not done. |
 | FR12 | All roles can view every record of the project. | Must | Done | Role matrix, section 6. |
 | FR13 | Data entry errors are explained in plain words and the typed values are kept. | Should | Done | Integration test checks the note text survives a rejected upload. |
 | FR14 | User accounts are created by an administrator. | Must | Partial | Done by command (`manage.py init` seeds three demo users). No admin screen (Future, R4). |
@@ -111,7 +111,7 @@ Rights are held in one table (`security.PERMISSIONS`) and are checked both in th
 | NFR1 | Security | Passwords stored only as salted hashes (Werkzeug `generate_password_hash`); CSRF token on every POST; parameterised SQL only; output auto-escaped; session cookie HttpOnly and SameSite=Lax; server-side role check on every protected route. | `test_csrf_enforced`, `test_xss_is_escaped`, role tests |
 | NFR2 | Integrity | Hash-chained history; database triggers; SHA-256 of every photo stored and re-checked when the PDF is built. | Unit tests on triggers and chain |
 | NFR3 | Data validation | All input validated on the server (type, range, length, content). Client attributes are only a convenience. | 11 parametrised validation cases + others |
-| NFR4 | Reliability | One user action is one transaction: record, history entry and notifications are saved together or not at all. The write lock is taken at the start (`BEGIN IMMEDIATE`). | Failed-upload tests check no partial rows |
+| NFR4 | Reliability | One user action is one transaction: record, history entry and notifications are saved together or not at all. The decision status is read before the write lock (KI-3). Writes use (`BEGIN IMMEDIATE`). | Selected upload tests check for partial records |
 | NFR5 | Usability | Core task (upload evidence) fits on one screen, form is prefilled with the current time; plain-language errors; no training needed for a first upload. | Not yet measured with real users |
 | NFR6 | Responsiveness | Usable from 360 px width up. | Visual check only |
 | NFR7 | Maintainability | Layers: routes, services, repositories. Business rules testable without HTTP. Line coverage 96%. | `TEST_REPORT.md` |
@@ -132,7 +132,7 @@ Rights are held in one table (`security.PERMISSIONS`) and are checked both in th
 ## 9. Risks that shaped the requirements
 | ID | Risk | Response |
 |---|---|---|
-| R1 | Users skip the system because it is slower than WhatsApp | One-screen upload, prefilled time, camera opens directly, GPS by one button |
+| R1 | Users skip the system because it is slower than WhatsApp | One-screen upload, prefilled time, mobile camera hint, GPS by one button |
 | R2 | Weak signal on site | GPS optional; offline capture left as Future work and said so |
 | R3 | Shared or weak passwords | Hashing now; policy, reset and lockout are Future work |
 | R4 | No way to add users from the UI | Admin screen is Future work; seed command documented |
@@ -155,6 +155,6 @@ Rights are held in one table (`security.PERMISSIONS`) and are checked both in th
 | FR10 | `report.py` | integration::full_story_end_to_end, report_still_opens_if_a_stored_photo_is_damaged |
 | FR11, FR13 | `templates/`, `static/style.css` | integration::bad_input_shows_friendly_message_and_keeps_form (responsive layout: manual check only) |
 | NFR1 | `web.py`, `security.py` | integration::csrf_enforced, xss_is_escaped |
-| NFR4 | `db.begin`, `services._unit` | validation tests assert zero partial rows |
+| NFR4 | `db.begin`, `services._unit` | selected validation tests check for partial records |
 
 FR14-FR17 and the "Partial" limits have no test because the behaviour does not exist yet; they are listed in `KNOWN_ISSUES.md`.

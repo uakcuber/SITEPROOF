@@ -5,7 +5,7 @@ We derived the initial requirements from published sources and common constructi
 
 | Part | Basis | Status |
 |---|---|---|
-| A. Desk research | Public articles and guides (listed with sources) | Done. Figures are indicative, because most sources are vendor or law-firm blogs. |
+| A. Desk research | Public articles and guides (listed with sources) | The sources provide qualitative context for the requirements. |
 | B. How change and evidence work on a typical site | General construction practice (standard contract forms, usual site roles) | Written from domain knowledge. **Not verified by an interview.** |
 | C. Stakeholder needs and derived requirements | Parts A and B | Proxy requirements. Each is marked with how it should be validated. |
 | D. Interview plan | Questionnaire and consent text | Ready to run. |
@@ -21,7 +21,6 @@ We derived the initial requirements from published sources and common constructi
 | Tag photos with specific identifiers (foundation, rebar, change order) and avoid vague labels. | CompanyCam, contractor guide | A photo must be linked to a work item or change order and needs a note saying what it shows (BR5). |
 | "If it is not documented, it is difficult to prove"; records made in real time carry the most weight. | Andrews Myers, construction disputes (law firm) | Server records the upload time separately from the claimed photo time (FR3b). |
 | Log changes immediately and in detail. | Procore, change dispute resolution | One-screen upload and one-screen change proposal (NFR5). |
-| Widely quoted figures: about 70% of disputes tied to poor documentation (FMI, via Rhumbix); average US dispute about $60.1M and 12.5 months (Arcadis 2025, via CompanyCam). | Vendor blogs. **Check the original reports before quoting.** | Motivation only. Not used as a requirement. |
 
 URLs: matterport.com/blog/construction-change-order-management, fieldwire.com/blog/construction-change-order-management-software, timemark.com/blog/photo-documentation-for-change-order-disputes, companycam.com/resources/blog/construction-photo-documentation-a-contractors-guide-to-protecting-your-work, procore.com/library/detailed-change-dispute-resolution, smartsheet.com/content/construction-change-order-form-101, rhumbix.com/blog/how-to-track-tm-work-construction.
 
@@ -41,8 +40,8 @@ This is general practice on a building project with a main contractor, a design/
 
 | # | Stakeholder | Need (our wording) | Requirement it produced | Validate by |
 |---|---|---|---|---|
-| S1 | Contractor | Record proof in seconds, standing on site with one hand free. | Camera opens directly on phones; time prefilled; GPS by one button; one form (NFR5, FR11) | Time a real first upload with a site engineer |
-| S2 | Contractor | Signal is poor in basements and during early works. | GPS optional; capture without signal is a known gap (FR17, Future) | Ask how often the site is offline |
+| S1 | Contractor | Record proof in seconds, standing on site with one hand free. | Mobile browsers can offer camera capture; time prefilled; GPS by one button; one form (NFR5, FR11) | Time a real first upload with a site engineer |
+| S2 | Contractor | Signal is poor in basements and during early works. | GPS optional; offline capture is outside v1 (R2) | Ask how often the site is offline |
 | S3 | Contractor | Prove *when* a problem was noticed and *who* was told. | Server upload time kept; notification and decision tied to a named user (FR3b, FR6, FR7) | Check against the notice clause of a real contract |
 | S4 | Contractor | Not to be blamed for an approval that only happened verbally. | Approval is only valid when recorded; both approvals are stored with role and time (FR5, BR4) | Interview |
 | S5 | Consultant | See the photo that belongs to the exact issue, not a thread of chat messages. | Photos attach to the change order; change page lists photos next to the description (FR3, UC5) | Interview |
@@ -51,7 +50,7 @@ This is general practice on a building project with a main contractor, a design/
 | S8 | Owner | Decide on cost only after the technical review. | Owner stage opens only after consultant approval (BR2) | Interview |
 | S9 | Owner | See the cost impact and the history without visiting site. | Cost impact on every change; dashboard shows items waiting for the owner; read access to all records (FR4, FR12) | Interview |
 | S10 | Owner / reviewer | A record that the contractor could not have edited afterwards. | Immutable evidence and decisions, hash-chained history, photo fingerprint (FR8, FR9, NFR2) | Ask a claims consultant what a record needs to be credible |
-| S11 | All | A report they can print or send to a reviewer. | PDF with evidence, decisions, chronology and integrity result (FR10) | Show draft report to a reviewer |
+| S11 | All | A report they can print or send to a reviewer. | PDF with evidence, decisions, chronology and integrity result (FR10) | Ask a reviewer to locate a decision in the exported PDF |
 | S12 | All | Not to depend on one person's phone. | Shared server-side record (the core idea) | n/a |
 | S13 | Project (indirect) | Care with personal data in photos. | Login required for every record and photo; retention is a project decision (NFR10, R6) | Legal review before real use |
 

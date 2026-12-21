@@ -1,6 +1,6 @@
 # Known issues and limits
 
-Found by inspecting the code and running small throwaway scripts against a temporary database. **No source file was changed** to hide or fix them. Each has a proposed fix for the next iteration.
+The table lists observed defects, their effects and proposed fixes.
 
 ## Integrity and correctness
 | ID | Issue | How to reproduce | Impact | Proposed fix |
@@ -23,6 +23,7 @@ Found by inspecting the code and running small throwaway scripts against a tempo
 | KI-12 | Dashboard and history load all events | Slow for very large projects | Pagination |
 | KI-13 | Requirements are unpinned (`>=`) | A future library release could change behaviour | Pin tested versions (Flask 3.1.3, Werkzeug 3.1.9, ReportLab 5.x, Pillow 13, pytest 9) |
 | KI-14 | Built-in Flask server is the documented way to run | Not for production | gunicorn/waitress behind HTTPS |
+| KI-15 | Some Turkish letters appeared as boxes in the exported PDF | Names and notes can be hard to read | Embed a font with Turkish glyphs and test the exported text |
 
 ## Scope limits (by design for v1)
 One project; no offline capture; no EXIF reading; no multi-file upload; no photo annotations; no drawings or BoQ; no digital signatures; no data retention or deletion process (a project decision, see SRS R6).
