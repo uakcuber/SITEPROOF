@@ -18,14 +18,15 @@ Remote: `https://github.com/uakcuber/SITEPROOF.git`, branch `main`.
 
 The first commit was made under a shared placeholder identity, so it cannot be attributed to a person. Later commits are individual. Documentation added after these commits (this folder's SRS, design, test report, findings, known issues) is not yet committed.
 
-## Contribution record (complete at submission)
-Run `git shortlog -sne --all` and `git log --graph --oneline --all`, then fill in. Only list what the log and the files show.
+## Contribution record
+The entries below are examples from the main-branch commit history through 20 December 2026; areas are not exclusive.
 
-| Member | Area owned | Commits | Evidence (files, PRs) |
+| Member | Contributions (examples) | Example commits | Evidence (files) |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Ulvi Acar Kalyoncu (`uakcuber`) | Package organization and README | `a3efef0`, `b34a4a8` | `siteproof/`, `README.md` |
+| Samet Abdussamed İbiş (`sametibis2003`) | README, dependencies and change templates | `0447188`, `fc0f1a2`, `c191f3d`, `77ad6f5` | `README.md`, `requirements.txt`, `siteproof/templates/change.html`, `change_new.html` |
+| Yahya Tekgül (`Yahya-th`) | README, ignore rules and templates | `29ec6fc`, `3e646b5`, `7b4fcf3`, `3fec8bf` | `README.md`, `.gitignore`, `siteproof/templates/changes.html`, `dashboard.html`, `evidence_new.html` |
+| Ömer Can Ulus (`omercanulus`) | Unit and integration tests | `a7296d1`, `fe1ad49` | `tests/test_unit.py`, `tests/test_integration.py` |
 
 ## Suggested split of the remaining work (not yet done)
 | Area | Files |
