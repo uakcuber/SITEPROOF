@@ -118,3 +118,15 @@ docs/       SRS.md  INDUSTRY_FINDINGS.md  DESIGN.md  TEST_REPORT.md  KNOWN_ISSUE
 
 ## 10. Known limits (short list)
 Single project; no password reset, login throttling or user admin screen; SQLite and local disk; in-app notifications only; photo time and GPS are typed or taken from the browser, not read from EXIF (the server's upload time is stored beside them). Integrity caveats (some fields outside the hash, newest entries can be removed unnoticed, a stale approval can be accepted) are in `docs/KNOWN_ISSUES.md`.
+
+
+## 11. Team contributions
+
+The examples below are based on the main-branch commit history through 20 December 2026. Areas are not exclusive; see [Git and team contributions](docs/GIT_WORKFLOW.md) for the contribution record.
+
+| Member | GitHub | Contributions (examples) | Example commits |
+|---|---|---|---|
+| Ulvi Acar Kalyoncu | [uakcuber](https://github.com/uakcuber) | Package organization and README | `a3efef0`, `b34a4a8` |
+| Samet Abdussamed İbiş | [sametibis2003](https://github.com/sametibis2003) | README, dependencies and change templates | `0447188`, `fc0f1a2`, `c191f3d`, `77ad6f5` |
+| Yahya Tekgül | [Yahya-th](https://github.com/Yahya-th) | README, ignore rules and templates | `29ec6fc`, `3e646b5`, `7b4fcf3`, `3fec8bf` |
+| Ömer Can Ulus | [omercanulus](https://github.com/omercanulus) | Unit and integration tests | `a7296d1`, `fe1ad49` |
