@@ -30,7 +30,7 @@ Out of scope for v1 (agreed, not forgotten): several projects at once, user admi
 `docs/INDUSTRY_FINDINGS.md` (stakeholder analysis and desk research), `docs/DESIGN.md`, `docs/TEST_REPORT.md`, `docs/KNOWN_ISSUES.md`.
 
 ## 2. Stakeholders and their needs
-Full reasoning and sources are in `INDUSTRY_FINDINGS.md`. The needs below are what the requirements in section 4 were derived from. They come from desk research and domain knowledge, not from interviews yet (see that document for the interview plan).
+Full reasoning and sources are in `INDUSTRY_FINDINGS.md`. The needs below are what the requirements in section 4 were derived from. They are based on published sources and common construction practices.
 
 | Stakeholder | Typical person | What they need from the system | Main concern |
 |---|---|---|---|

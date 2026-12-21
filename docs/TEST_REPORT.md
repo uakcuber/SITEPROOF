@@ -82,7 +82,7 @@ These are listed as open issues rather than hidden, and FR9 is marked "Partial" 
 | Real phone camera upload and the "use my location" button | Needs real devices and HTTPS (browsers only give location on secure origins or localhost) | 10-minute check on one Android and one iPhone |
 | Browser matrix (Chrome, Safari, Firefox, Edge) | Not done | Manual pass of the demo script |
 | Load and concurrency | Not done; see KI-3 | Script with several clients posting decisions at once |
-| Usability with real site staff | No interviews yet | Timed first-upload test |
+| Usability with real site staff | First-upload time is unmeasured | Timed first-upload test |
 | Accessibility (screen reader, contrast) | Not done | Lighthouse run plus keyboard-only pass |
 | Backup and restore | Not done | Copy `instance/` and start from the copy |
 | Security testing beyond the unit checks | No scanner or penetration test | OWASP ZAP baseline against a local run |

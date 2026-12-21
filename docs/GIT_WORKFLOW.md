@@ -25,5 +25,5 @@ The table lists examples from the main branch. Each commit identifies the contri
 |---|---|
 | Fix KI-1/KI-2 (full-row hashing, anchored head) | `ledger.py`, `services.py`, `tests/` |
 | Fix KI-3 (decision under lock) and add a concurrency test | `services.py`, `tests/` |
-| Real interviews and field notes | `docs/INDUSTRY_FINDINGS.md` section E, `docs/SRS.md` |
+| Validate approval and location requirements | `docs/INDUSTRY_FINDINGS.md` section E, `docs/SRS.md` |
 | Tests for dashboard, PDF branches, decide errors | `tests/` |

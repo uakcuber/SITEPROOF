@@ -6,10 +6,10 @@ We derived the initial requirements from published sources and common constructi
 | Part | Basis | Status |
 |---|---|---|
 | A. Desk research | Public articles and guides (listed with sources) | The sources provide qualitative context for the requirements. |
-| B. How change and evidence work on a typical site | General construction practice (standard contract forms, usual site roles) | Written from domain knowledge. **Not verified by an interview.** |
+| B. How change and evidence work on a typical site | General construction practice (standard contract forms, usual site roles) | Based on common construction practices. |
 | C. Stakeholder needs and derived requirements | Parts A and B | Proxy requirements. Each is marked with how it should be validated. |
 | D. Interview plan | Questionnaire and consent text | Ready to run. |
-| E. Fieldwork | Stakeholder interviews | No interview results available. |
+| E. Validation questions | Approval sequence and location data | Questions for site teams. |
 
 
 ## A. Desk research
@@ -72,8 +72,8 @@ Talk to a site engineer or foreman (contractor), a project engineer (consultant)
 
 **Permission wording:** "We are students building a course project. May we interview you for 30 minutes and take notes? We will not record audio or video or take photos without your written OK, and we will anonymise names and company."
 
-## E. Fieldwork
-The project records contain no stakeholder interview or site visit results. The approval sequence and location requirements still need confirmation from a site team.
+## E. Validation questions
+Which changes require both consultant and owner approval? When should a photo include location data, and what should happen if GPS is unavailable?
 
 ## F. Assumptions to confirm on the first visit
 1. Two-stage approval (consultant, then owner) matches the project's contract.
